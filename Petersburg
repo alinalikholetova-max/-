@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Петербург у Достоевского</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 0; padding: 0; }
+        h1 { text-align: center; margin-top: 20px; }
+        #map { width: 100%; height: 600px; margin-top: 20px; }
+    </style>
+    <script src="https://api-maps.yandex.ru/2.1/?lang=ru_RU"></script>
+</head>
+<body>
+
+<h1>Петербург в романе "Преступление и наказание"</h1>
+
+<div id="map"></div>
+
+<script>
+ymaps.ready(init);
+function init() {
+    var map = new ymaps.Map("map", {
+        center: [59.9267, 30.3167],
+        zoom: 15
+    });
+
+    var points = [
+        {coords: [59.926740,30.316709], name: "Дом Раскольникова", text: "Столярный пер., Санкт-Петербург<br>«Каморка его находилась под самою кровлей…»"},
+        {coords: [59.926865,30.312668], name: "Место 2", text: "Адрес 2<br>Цитата из романа"},
+        {coords: [59.927728,30.311240], name: "Место 3", text: "Адрес 3<br>Цитата"},
+        // Добавь остальные точки
+    ];
+
+    points.forEach(function(p){
+        var placemark = new ymaps.Placemark(p.coords, { balloonContent: "<b>"+p.name+"</b><br>"+p.text });
+        map.geoObjects.add(placemark);
+    });
+}
+</script>
+
+</body>
+</html>
